@@ -14,7 +14,6 @@ from app.modules.admins.schemas import (
     AdminResponse
 )
 from app.modules.admins.service import AdminService
-from app.modules.admins.auth.router import router as auth_router
 
 
 router = APIRouter(
@@ -24,8 +23,6 @@ router = APIRouter(
     #     Depends(require_permission("users.read"))
     # ],
 )
-
-router.include_router(auth_router)
 
 
 @router.post(

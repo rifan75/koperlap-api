@@ -14,9 +14,22 @@ PRINCIPAL_MODELS = {
     "admin": Admin,
 }
 
+PrincipalType = Literal["member", "client", "admin"]
+
 class Principal(BaseModel):
     id: int
-    type: Literal["member", "client", "admin"]
+    type: PrincipalType
+
+def get_principal_model(principal_type: PrincipalType):
+    model = PRINCIPAL_MODELS.get(principal_type)
+
+    if model is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid principal type",
+        )
+
+    return model
 
 async def load_principal(
     db: AsyncSession,
